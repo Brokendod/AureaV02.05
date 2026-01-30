@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   AUREA - DESIGN SYSTEM V2
+   Style minimaliste galerie d'art
+   ============================================ */
+
+:root {
+  /* Primary Palette */
+  --aurea-cream: #F5F2EB;
+  --aurea-cream-dark: #EBE6DB;
+  --aurea-cream-darker: #DDD8CD;
+  
+  /* Neutrals */
+  --aurea-black: #1A1A1A;
+  --aurea-black-soft: #2D2D2D;
+  --aurea-gray: #7A7A7A;
+  --aurea-gray-light: #A8A8A8;
+  --aurea-gray-lighter: #C4C0B8;
+  
+  /* Accents */
+  --aurea-terracotta: #C45C3E;
+  --aurea-terracotta-soft: #D4785E;
+  --aurea-terracotta-bg: rgba(196, 92, 62, 0.08);
+  --aurea-sage: #6B7B5E;
+  --aurea-sage-soft: #8A9A7D;
+  --aurea-sage-bg: rgba(107, 123, 94, 0.08);
+  
+  /* Semantic Colors */
+  --aurea-excellent: var(--aurea-sage);
+  --aurea-good: #7D9B76;
+  --aurea-neutral: var(--aurea-gray-light);
+  --aurea-challenging: #D4955E;
+  --aurea-difficult: var(--aurea-terracotta);
+  
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background-color: var(--aurea-cream);
+  color: var(--aurea-black);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.animate-fade-in-up { animation: fadeInUp 0.4s ease forwards; }
+.animate-pulse { animation: pulse 2s ease-in-out infinite; }
+
+/* Responsive container */
+@media (min-width: 768px) {
+  body {
+    display: flex;
+    justify-content: center;
+    background-color: var(--aurea-cream-darker);
+  }
+  
+  #__next, main, .page-container {
+    width: 100%;
+    max-width: 430px;
+    background-color: var(--aurea-cream);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+    min-height: 100vh;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 0; height: 0; }
+* { scrollbar-width: none; }
+
+/* Safe area */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0); }
